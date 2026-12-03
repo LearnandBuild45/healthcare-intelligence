@@ -41,21 +41,24 @@ Requirements: Node.js 22 or later and npm.
 
 ### Cloudflare Worker and D1
 
-The D1 Worker adapter is being prepared in `frontend/worker/`. Before deploying it:
+The D1 Worker adapter is in `frontend/worker/`. Before deploying it:
 
 1. Create a D1 database named `healthcare-intelligence-db` in the Cloudflare dashboard.
 2. Copy its database ID (UUID).
 3. Copy `frontend/wrangler.example.jsonc` to `frontend/wrangler.jsonc` and replace the database ID placeholder.
-4. Apply the initial schema and fictional demo rows with `npx wrangler d1 migrations apply healthcare-intelligence-db --remote`.
-5. Build the Angular app and deploy with `npx wrangler deploy`.
+4. Commit `frontend/wrangler.jsonc` to the deployment branch. The database ID is an identifier, not an authentication secret.
+5. Apply the initial schema and fictional demo rows with `npx wrangler d1 migrations apply healthcare-intelligence-db --remote`.
+6. Build the Angular app and deploy with `npx wrangler deploy`.
 
-Do not commit a Cloudflare API token. The D1 database ID is an identifier, not an authentication secret. The real `wrangler.jsonc` is ignored by Git so your environment-specific database ID does not need to be committed.
+Never commit a Cloudflare API token. Keep Wrangler's local state directory and local credentials out of source control.
 
 ## D1 free-plan notes
 
 Cloudflare currently lists a Workers Free D1 quota of 5 million rows read per day, 100,000 rows written per day, 5 GB total storage per account, up to 10 databases, and a 500 MB maximum size per database. Limits can change. Reaching a daily quota can cause further D1 queries to fail until the quota resets. Check Cloudflare's current pricing and limits before relying on any quota.
 
 D1 is a good fit for a small structured-data prototype. It is not an unlimited or automatically compliant healthcare-record platform.
+
+**Data location warning:** D1 supports APAC as a location hint, but Cloudflare says a location hint does not guarantee a particular location. Its fixed database jurisdictions are currently EU, US, and FedRAMP; there is no India-only jurisdiction listed. Do not put real patient records into D1 until data residency, privacy, and regulatory requirements have been independently reviewed.
 
 ## GitHub Pages alternative
 
