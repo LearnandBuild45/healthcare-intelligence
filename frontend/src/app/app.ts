@@ -1,0 +1,43 @@
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
+
+import { HealthApiService } from './core/health-api.service';
+import { environment } from '../environments/environment';
+
+type ApiStatus = 'checking' | 'online' | 'offline' | 'not-configured';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  templateUrl: './app.html',
+  styleUrl: './app.css'
+})
+export class App implements OnInit {
+  private readonly healthApi = inject(HealthApiService);
+
+  readonly apiStatus = signal<ApiStatus>('checking');
+  readonly apiStatusText = computed(() => {
+    switch (this.apiStatus()) {
+      case 'online': return 'Backend connected';
+      case 'offline': return 'Backend unavailable';
+      case 'not-configured': return 'Backend not configured';
+      default: return 'Checking backend';
+    }
+  });
+
+  ngOnInit(): void {
+    this.checkApi();
+  }
+
+  checkApi(): void {
+    if (!environment.apiBaseUrl) {
+      this.apiStatus.set('not-configured');
+      return;
+    }
+
+    this.apiStatus.set('checking');
+    this.healthApi.checkHealth().subscribe({
+      next: (response) => this.apiStatus.set(response.status === 'UP' ? 'online' : 'offline'),
+      error: () => this.apiStatus.set('offline')
+    });
+  }
+}
