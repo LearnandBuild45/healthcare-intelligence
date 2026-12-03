@@ -7,8 +7,8 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "deploy": "npm run build && wrangler deploy",
-    "d1:migrations:local": "wrangler d1 migrations apply healthcare-intelligence-db --local",
-    "d1:migrations:remote": "wrangler d1 migrations apply healthcare-intelligence-db --remote",
+    "d1:migrations:local": "wrangler d1 migrations apply healthcare-intelligence --local",
+    "d1:migrations:remote": "wrangler d1 migrations apply healthcare-intelligence --remote",
     "typecheck:worker": "tsc --noEmit -p tsconfig.worker.json"
   },
   "dependencies": {
