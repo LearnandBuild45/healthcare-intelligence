@@ -1,0 +1,157 @@
+<section class="directory" aria-labelledby="directory-title">
+  <div class="directory-header">
+    <div>
+      <p class="section-eyebrow">PATIENT WORKSPACE / MODULE 01</p>
+      <h2 id="directory-title">Patient directory</h2>
+      <p class="directory-description">Find a demo profile and inspect its sample care timeline.</p>
+    </div>
+    <span class="demo-only-label">READ-ONLY DEMO DATA</span>
+  </div>
+
+  <div class="privacy-notice" role="note">
+    <span class="notice-icon" aria-hidden="true">i</span>
+    <p><strong>Development environment.</strong> These records are fictional and stored only in this frontend demo. Do not enter, upload, or share real patient information here.</p>
+  </div>
+
+  <div class="workspace-grid">
+    <aside class="patient-list" aria-label="Demo patient list">
+      <div class="list-heading">
+        <div>
+          <strong>Profiles</strong>
+          <span>{{ filteredPatients().length }} demo records</span>
+        </div>
+        <span class="list-count">{{ patients.length }}</span>
+      </div>
+
+      <label class="search-box">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input
+          type="search"
+          aria-label="Search demo patients"
+          placeholder="Search name or ID"
+          [value]="searchTerm()"
+          (input)="setSearch($event)"
+        >
+        @if (searchTerm()) {
+          <button type="button" class="clear-search" aria-label="Clear search" (click)="clearSearch()">×</button>
+        }
+      </label>
+
+      <div class="patient-options">
+        @for (patient of filteredPatients(); track patient.id) {
+          <button
+            type="button"
+            class="patient-option"
+            [class.active]="selectedPatient().id === patient.id"
+            [attr.aria-pressed]="selectedPatient().id === patient.id"
+            (click)="selectPatient(patient)"
+          >
+            <span class="patient-avatar" aria-hidden="true">{{ patient.name.substring(0, 1) }}</span>
+            <span class="patient-option-copy">
+              <strong>{{ patient.name }}</strong>
+              <small>{{ patient.id }}</small>
+              <small>{{ patient.age }} years · {{ patient.sex }}</small>
+            </span>
+            <span class="option-chevron" aria-hidden="true">›</span>
+          </button>
+        } @empty {
+          <div class="empty-state">
+            <strong>No matching demo profiles</strong>
+            <span>Try another name or patient ID.</span>
+          </div>
+        }
+      </div>
+    </aside>
+
+    <div class="patient-detail">
+      @if (filteredPatients().length > 0) {
+        <div class="profile-heading">
+          <div class="profile-identity">
+            <span class="profile-avatar" aria-hidden="true">{{ selectedPatient().name.substring(0, 1) }}</span>
+            <div>
+              <span class="profile-kicker">SYNTHETIC PATIENT PROFILE</span>
+              <h3>{{ selectedPatient().name }}</h3>
+              <span class="profile-id">{{ selectedPatient().id }}</span>
+            </div>
+          </div>
+          <span class="sample-status">Demo profile</span>
+        </div>
+
+        <div class="demographic-grid">
+          <div><span>Age</span><strong>{{ selectedPatient().age }} years</strong></div>
+          <div><span>Sex</span><strong>{{ selectedPatient().sex }}</strong></div>
+          <div><span>Location</span><strong>{{ selectedPatient().city }}</strong></div>
+          <div><span>Last sample visit</span><strong>{{ selectedPatient().lastVisit }}</strong></div>
+        </div>
+
+        <div class="detail-section">
+          <div class="detail-section-heading">
+            <div>
+              <p class="section-eyebrow">SAMPLE OBSERVATIONS</p>
+              <h4>Vitals snapshot</h4>
+            </div>
+            <span class="muted-caption">Illustrative values only</span>
+          </div>
+          <div class="vitals-grid">
+            <article class="vital-card">
+              <span>Blood pressure</span>
+              <strong>{{ selectedPatient().bloodPressure }}</strong>
+              <small>mmHg · sample</small>
+            </article>
+            <article class="vital-card">
+              <span>Heart rate</span>
+              <strong>{{ selectedPatient().heartRate }} <em>bpm</em></strong>
+              <small>sample measurement</small>
+            </article>
+            <article class="vital-card">
+              <span>BMI</span>
+              <strong>{{ selectedPatient().bmi }}</strong>
+              <small>kg/m² · sample</small>
+            </article>
+            <article class="vital-card">
+              <span>Visit entries</span>
+              <strong>{{ selectedPatient().visitCount }}</strong>
+              <small>fictional timeline items</small>
+            </article>
+          </div>
+        </div>
+
+        <div class="detail-section timeline-section">
+          <div class="detail-section-heading">
+            <div>
+              <p class="section-eyebrow">LONGITUDINAL RECORD / PREVIEW</p>
+              <h4>Care timeline</h4>
+            </div>
+            <span class="muted-caption">Newest first</span>
+          </div>
+          <div class="timeline">
+            @for (visit of selectedPatient().timeline; track visit.date + visit.title) {
+              <article class="timeline-item">
+                <span class="timeline-marker" aria-hidden="true"></span>
+                <div class="timeline-content">
+                  <span class="timeline-date">{{ visit.date }}</span>
+                  <strong>{{ visit.title }}</strong>
+                  <p>{{ visit.note }}</p>
+                </div>
+              </article>
+            }
+          </div>
+        </div>
+
+        <div class="not-connected-grid">
+          <div><span>Allergy history</span><strong>Not connected</strong></div>
+          <div><span>Medication history</span><strong>Not connected</strong></div>
+          <div><span>Clinical reports</span><strong>Not connected</strong></div>
+        </div>
+      } @else {
+        <div class="no-selection">
+          <span class="no-selection-icon" aria-hidden="true">⌕</span>
+          <h3>No profile selected</h3>
+          <p>Clear the search to see the demo patient profiles.</p>
+          <button type="button" class="reset-button" (click)="clearSearch()">Show demo profiles</button>
+        </div>
+      }
+    </div>
+  </div>
+  <p class="directory-footer">Demo records are fixed sample data. No patient registration, persistence, authentication, or clinical decision-making is enabled in this milestone.</p>
+</section>
