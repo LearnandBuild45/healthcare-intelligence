@@ -43,11 +43,11 @@ Requirements: Node.js 22 or later and npm.
 
 The D1 Worker adapter is in `frontend/worker/`. Before deploying it:
 
-1. Create a D1 database named `healthcare-intelligence-db` in the Cloudflare dashboard.
+1. Create a D1 database named `healthcare-intelligence` in the Cloudflare dashboard.
 2. Copy its database ID (UUID).
 3. Copy `frontend/wrangler.example.jsonc` to `frontend/wrangler.jsonc` and replace the database ID placeholder.
 4. Commit `frontend/wrangler.jsonc` to the deployment branch. The database ID is an identifier, not an authentication secret.
-5. Apply the initial schema and fictional demo rows with `npx wrangler d1 migrations apply healthcare-intelligence-db --remote`.
+5. Apply the initial schema and fictional demo rows with `npx wrangler d1 migrations apply healthcare-intelligence --remote`.
 6. Build the Angular app and deploy with `npx wrangler deploy`.
 
 Never commit a Cloudflare API token. Keep Wrangler's local state directory and local credentials out of source control.
