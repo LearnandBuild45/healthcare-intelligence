@@ -25,6 +25,10 @@ D1 is Cloudflare's serverless SQLite-compatible SQL database. It is queried from
 
 The current Cloudflare Workers Free D1 quotas are documented as 5 million rows read/day, 100,000 rows written/day, 5 GB account-wide storage, 10 databases, and 500 MB maximum per database. These figures can change and are not a production capacity guarantee.
 
+## Data location and India
+
+Cloudflare documents APAC as a D1 primary-location hint, not a guaranteed residency commitment. The fixed D1 jurisdiction options are currently EU, US, and FedRAMP; India is not among the listed fixed jurisdictions. Before storing Indian patient information, independently assess data residency, DPDP obligations, contractual terms, clinical requirements, and whether D1 is an appropriate production store.
+
 ## Data model sequencing
 
 The first migration creates only a `demo_patients` table. It is deliberately not the production patient schema. Before real records are introduced, design and review a FHIR-aligned longitudinal model, identity mapping, organization/clinician membership, consent and guardian permissions, provenance, audit events, retention rules, and export/deletion processes.
