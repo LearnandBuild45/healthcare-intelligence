@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "healthcare-intelligence",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-03",
+  "assets": {
+    "directory": "./dist/healthcare-intelligence/browser",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "healthcare-intelligence",
+      "database_id": "a0057e3f-320a-4437-b019-695bcdde9f94",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}

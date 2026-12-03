@@ -15,7 +15,10 @@
   font-size: 10px; font-weight: 750; letter-spacing: .08em; }
 .prototype-label { color: #51677a; background: #edf2f7; }
 .safety-label { color: #8c5b22; background: #fff2dd; }
-.main-content { width: min(1180px, calc(100% - 40px)); margin: 0 auto; padding: 54px 0 32px; }
+.main-content { width: min(1180px, calc(100% - 40px)); margin: 0 auto; padding: 24px 0 32px; }
+.workspace-nav { display:flex; gap:6px; margin:0 0 28px; padding:5px; width:fit-content; border:1px solid #e3eaf1; border-radius:11px; background:#fff; }
+.workspace-nav button { padding:9px 13px; display:flex; align-items:center; gap:8px; border:0; border-radius:8px; color:#708294; background:transparent; cursor:pointer; font-size:11px; font-weight:750; }
+.workspace-nav button.active { color:#176b67; background:#eaf5f3; }
 .welcome-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 28px; }
 .eyebrow { margin: 0 0 12px; color: #397c78; font-size: 10px; font-weight: 800; letter-spacing: .16em; }
 h1, h2, h3, p { margin-top: 0; }
@@ -79,7 +82,7 @@ h1 { max-width: 680px; margin-bottom: 12px; color: #172c42; font-size: clamp(30p
 .sample-metrics small { color: #9aa5af; font-size: 10px; }
 .footer { margin-top: 28px; display: flex; justify-content: space-between; gap: 16px; color: #8b98a5; font-size: 10px; }
 @media (max-width:780px) {
-  .main-content { padding-top: 36px; } .welcome-row { align-items: flex-start; flex-direction: column; }
+  .main-content { padding-top: 20px; } .welcome-row { align-items: flex-start; flex-direction: column; }
   .api-card { width: 100%; } .hero-card { min-height: 300px; padding: 30px 26px; }
   .hero-art { right: -105px; opacity: .28; } .module-grid { grid-template-columns: 1fr; }
   .module-card { min-height: auto; } .sample-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); row-gap: 18px; }
@@ -93,4 +96,5 @@ h1 { max-width: 680px; margin-bottom: 12px; color: #172c42; font-size: clamp(30p
   .section-heading, .demo-heading { align-items: flex-start; flex-direction: column; } .demo-panel { padding: 18px; }
   .sample-metrics > div { padding: 4px 10px; } .sample-metrics > div:nth-child(3) { padding-left: 0; }
   .record-id { display: none; }
+  .workspace-nav { width:100%; } .workspace-nav button { flex:1; justify-content:center; padding:9px 6px; font-size:10px; }
 }
