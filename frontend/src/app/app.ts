@@ -1,6 +1,7 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 
 import { HealthApiService } from './core/health-api.service';
+import { PatientDirectoryComponent } from './patients/patient-directory';
 import { environment } from '../environments/environment';
 
 type ApiStatus = 'checking' | 'online' | 'offline' | 'not-configured';
@@ -8,6 +9,7 @@ type ApiStatus = 'checking' | 'online' | 'offline' | 'not-configured';
 @Component({
   selector: 'app-root',
   standalone: true,
+  imports: [PatientDirectoryComponent],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
