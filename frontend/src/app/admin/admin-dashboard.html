@@ -1,0 +1,108 @@
+<section class="admin-page" aria-labelledby="admin-title">
+  <div class="admin-heading">
+    <div>
+      <p class="admin-eyebrow">PLATFORM OPERATIONS / ADMINISTRATION</p>
+      <h2 id="admin-title">Admin console</h2>
+      <p class="admin-intro">A central view of demo accounts, platform configuration, and operational activity.</p>
+    </div>
+    <span class="demo-chip">PROTOTYPE · SYNTHETIC DATA</span>
+  </div>
+
+  <div class="admin-notice" role="note">
+    <span class="notice-mark" aria-hidden="true">i</span>
+    <p><strong>Administrative preview only.</strong> Sign-in, identity verification, server-enforced roles, invitations, and audit persistence are not implemented. Account actions below change this browser's demo state only.</p>
+  </div>
+
+  <nav class="admin-tabs" aria-label="Admin sections">
+    <button type="button" [class.selected]="section() === 'overview'" [attr.aria-current]="section() === 'overview' ? 'page' : null" (click)="setSection('overview')">Overview</button>
+    <button type="button" [class.selected]="section() === 'users'" [attr.aria-current]="section() === 'users' ? 'page' : null" (click)="setSection('users')">User management</button>
+    <button type="button" [class.selected]="section() === 'audit'" [attr.aria-current]="section() === 'audit' ? 'page' : null" (click)="setSection('audit')">Audit activity</button>
+  </nav>
+
+  @if (section() === 'overview') {
+    <div class="stats-grid">
+      <article class="stat-card">
+        <span class="stat-label">Demo accounts</span>
+        <strong>{{ accounts().length }}</strong>
+        <small>Fictional staff identities</small>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Active accounts</span>
+        <strong>{{ activeCount() }}</strong>
+        <small>Local prototype state</small>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Pending accounts</span>
+        <strong>{{ pendingCount() }}</strong>
+        <small>Awaiting demo approval</small>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Real patient records</span>
+        <strong>0</strong>
+        <small>Synthetic data only</small>
+      </article>
+    </div>
+
+    <div class="admin-columns">
+      <section class="admin-panel">
+        <div class="panel-heading">
+          <div><p class="admin-eyebrow">INFRASTRUCTURE</p><h3>Deployment configuration</h3></div>
+          <span class="configured-pill">Configured</span>
+        </div>
+        <div class="infra-row"><span class="infra-icon worker-icon">W</span><div><strong>Cloudflare Worker</strong><small>healthcare-intelligence</small></div><span class="infra-state">Deployed</span></div>
+        <div class="infra-row"><span class="infra-icon db-icon">D1</span><div><strong>Cloudflare D1</strong><small>healthcare-intelligence</small></div><span class="infra-state">Migration applied</span></div>
+        <p class="panel-footnote">Deployment and migration status reflect the latest setup confirmation. Live monitoring and automated health checks are not yet connected to this screen.</p>
+      </section>
+
+      <section class="admin-panel">
+        <div class="panel-heading"><div><p class="admin-eyebrow">ACCESS MODEL</p><h3>Role structure</h3></div></div>
+        <div class="role-row"><span class="role-symbol admin-symbol">A</span><div><strong>Administrator</strong><small>Platform configuration and account governance</small></div></div>
+        <div class="role-row"><span class="role-symbol doctor-symbol">D</span><div><strong>Doctor</strong><small>Clinical workspace with consent-based patient access</small></div></div>
+        <div class="role-row"><span class="role-symbol staff-symbol">S</span><div><strong>Clinical and front-desk staff</strong><small>Limited access based on assigned duties</small></div></div>
+        <p class="panel-footnote">These are proposed roles, not enforced permissions. Authorization must be validated by the backend on every protected request.</p>
+      </section>
+    </div>
+
+    <section class="admin-panel recent-panel">
+      <div class="panel-heading"><div><p class="admin-eyebrow">ACCOUNT DIRECTORY</p><h3>Recent demo accounts</h3></div><button type="button" class="text-action" (click)="setSection('users')">View all accounts →</button></div>
+      <div class="compact-account-list">
+        @for (account of accounts().slice(0, 3); track account.id) {
+          <div class="compact-account"><span class="account-avatar">{{ account.name.substring(0, 1) }}</span><div><strong>{{ account.name }}</strong><small>{{ account.role }} · {{ account.email }}</small></div><span class="status-pill" [class]=" 'status-pill ' + account.status.toLowerCase() ">{{ account.status }}</span></div>
+        }
+      </div>
+    </section>
+  } @else if (section() === 'users') {
+    <section class="admin-panel user-panel">
+      <div class="panel-heading"><div><p class="admin-eyebrow">IDENTITY DIRECTORY</p><h3>Demo user accounts</h3><p class="panel-subtitle">All names and email addresses are fictional test identities.</p></div><span class="account-total">{{ filteredAccounts().length }} shown</span></div>
+      <div class="user-filters">
+        <label class="admin-search"><span aria-hidden="true">⌕</span><input type="search" placeholder="Search name, email, or ID" [value]="searchTerm()" (input)="setSearch($event)"></label>
+        <label class="role-select-label"><span>Role</span><select [value]="roleFilter()" (change)="setRoleFilter($event)"><option>All roles</option><option>Administrator</option><option>Doctor</option><option>Reception</option><option>Nurse</option></select></label>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Account</th><th>Role</th><th>Status</th><th>Last active</th><th>Demo action</th></tr></thead>
+          <tbody>
+            @for (account of filteredAccounts(); track account.id) {
+              <tr>
+                <td><div class="table-account"><span class="account-avatar">{{ account.name.substring(0, 1) }}</span><div><strong>{{ account.name }}</strong><small>{{ account.email }} · {{ account.id }}</small></div></div></td>
+                <td>{{ account.role }}</td>
+                <td><span class="status-pill" [class]=" 'status-pill ' + account.status.toLowerCase() ">{{ account.status }}</span></td>
+                <td>{{ account.lastActive }}</td>
+                <td><button type="button" class="status-action" (click)="toggleDemoStatus(account.id)">{{ account.status === 'Active' ? 'Suspend demo' : 'Activate demo' }}</button></td>
+              </tr>
+            } @empty {
+              <tr><td colspan="5" class="empty-table">No demo accounts match this search.</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="panel-footnote">The demo action only changes local UI state. It does not create, authenticate, suspend, or modify a real account.</p>
+    </section>
+  } @else {
+    <section class="admin-panel audit-panel">
+      <div class="panel-heading"><div><p class="admin-eyebrow">SECURITY & GOVERNANCE</p><h3>Audit activity</h3></div><span class="planned-pill">Foundation planned</span></div>
+      <div class="audit-empty"><span class="audit-icon">⌁</span><strong>Audit logging is not connected yet</strong><p>This area is reserved for server-generated events such as sign-ins, role changes, consent updates, and access to patient records.</p></div>
+      <div class="audit-requirements"><strong>Before real patient data is used, audit events should capture:</strong><ul><li>Authenticated user and assigned role</li><li>Action, resource, timestamp, and outcome</li><li>Consent context for patient-record access</li><li>Protected, tamper-resistant retention</li></ul></div>
+    </section>
+  }
+</section>
