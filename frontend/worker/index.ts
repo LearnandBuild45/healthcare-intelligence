@@ -18,6 +18,14 @@ interface StaticAssets {
 interface Env {
   DB: D1Database;
   ASSETS: StaticAssets;
+  BETTER_AUTH_SECRET: string;
+  BETTER_AUTH_URL: string;
+  RESEND_API_KEY: string;
+  AUTH_EMAIL_FROM: string;
+}
+
+interface ExecutionContextLike {
+  waitUntil(promise: Promise<unknown>): void;
 }
 
 interface DemoPatientRow {
@@ -194,8 +202,17 @@ async function handleApi(request: Request, env: Env): Promise<Response> {
 }
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx: ExecutionContextLike): Promise<Response> {
     const url = new URL(request.url);
+
+    if (url.pathname.startsWith("/api/auth")) {
+      try {
+        const { createAuth } = await import("./auth");
+        return await createAuth(env, ctx).handler(request);
+      } catch {
+        return jsonResponse({ error: "Authentication is not configured or temporarily unavailable" }, 503);
+      }
+    }
 
     if (url.pathname.startsWith("/api/")) {
       try {
