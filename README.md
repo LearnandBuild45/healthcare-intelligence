@@ -90,7 +90,7 @@ Before enabling auth in a deployed environment:
 1. Configure a verified sending domain in Resend.
 2. Set Worker secrets: `npx wrangler secret put BETTER_AUTH_SECRET` (use a cryptographically random value of at least 32 characters) and `npx wrangler secret put RESEND_API_KEY`.
 3. Set non-secret Worker variables `BETTER_AUTH_URL` to the exact public origin (for example, `https://healthcare-intelligence.oneplusnord45.workers.dev`) and `AUTH_EMAIL_FROM` to a sender address on the verified Resend domain.
-4. Generate and review the Better Auth D1 schema for the configured auth options, then add it as a new numbered SQL migration. Do not apply a schema until it has been reviewed against the installed Better Auth version.
+4. Review the checked-in core schema migration at `frontend/migrations/0002_better_auth.sql` against the installed Better Auth version and configured `role` field. If the Better Auth version or options change, regenerate and review the migration before applying it.
 5. Apply the new migration to a local/test database first, then remote D1 after verification.
 
 Auth endpoints are mounted under `/api/auth`. Email/password accounts require email verification; password reset uses the same transactional email provider. New users receive the server-owned `STAFF` role; clients cannot set their own role. Role-based authorization for clinical and admin APIs is a separate required milestone and is not yet enforced by this foundation. Current synthetic demo endpoints remain demo-only and must not be used for real patient records.
