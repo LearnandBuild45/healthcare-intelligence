@@ -50,3 +50,8 @@ Evaluate ABDM/ABHA integration and FHIR R4-based exchange rather than inventing 
 ## Deployment boundary
 
 Cloudflare Workers can host the API adapter and serve static Angular assets. D1 is accessed using a Worker binding, not as a conventional network database endpoint/JDBC URL. Spring Boot still requires a Java-capable runtime if it is deployed separately. Free hosting tiers have quotas and availability limitations; they are suitable for demos and development, not dependable clinical production.
+
+
+## Authentication foundation
+
+Better Auth is mounted by the Cloudflare Worker under `/api/auth`, using the request-scoped D1 binding. Resend is the planned transactional email transport for verification and password reset. New accounts receive a server-owned `STAFF` role by default; clients cannot submit role assignments. The auth schema must be generated, reviewed and applied as a versioned D1 migration before the endpoints can operate. Protected clinical/admin API authorization, invitations, admin bootstrap and durable audit logging remain follow-on work.
