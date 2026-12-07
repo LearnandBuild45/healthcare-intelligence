@@ -1,120 +1,63 @@
-<div class="app-shell">
-  <header class="topbar">
-    <a class="brand" href="/" aria-label="Healthcare Intelligence home">
-      <span class="brand-mark" aria-hidden="true">+</span>
-      <span>healthcare<span class="brand-light"> intelligence</span></span>
-    </a>
-    <div class="topbar-right">
-      <span class="prototype-label">EARLY PROTOTYPE</span>
-      <span class="safety-label">SYNTHETIC DATA ONLY</span>
-    </div>
-  </header>
-
-  <main class="main-content">
-    <section class="welcome-row">
-      <div>
-        <p class="eyebrow">CLINICAL WORKSPACE / OVERVIEW</p>
-        <h1>A clearer picture of every health journey.</h1>
-        <p class="intro">
-          A connected foundation for longitudinal records, clinical context,
-          and responsible preventive intelligence.
-        </p>
+@if (!authReady()) {
+  <main class="auth-loading" aria-live="polite">Checking secure sign-in…</main>
+} @else if (!isAuthenticated()) {
+  <app-auth-screen (authenticated)="onAuthenticated()" />
+} @else {
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Healthcare Intelligence home">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span>healthcare<span class="brand-light"> intelligence</span></span>
+      </a>
+      <div class="topbar-right">
+        <span class="prototype-label">DEVELOPMENT BUILD</span>
+        <span class="safety-label">SYNTHETIC DATA ONLY</span>
+        <button type="button" class="sign-out-button" (click)="signOut()">Sign out</button>
       </div>
-      <div class="api-card" aria-live="polite">
-        <span class="status-dot"
-              [class.status-online]="apiStatus() === 'online'"
-              [class.status-offline]="apiStatus() === 'offline'"></span>
-        <div class="api-copy">
-          <strong>{{ apiStatusText() }}</strong>
-          <span>Spring Boot API</span>
-        </div>
-        @if (apiStatus() === 'offline') {
-          <button type="button" class="retry-button" (click)="checkApi()">Retry</button>
-        }
-      </div>
-    </section>
+    </header>
 
-    <section class="hero-card">
-      <div class="hero-copy">
-        <p class="eyebrow hero-eyebrow">THE PLATFORM VISION</p>
-        <h2>Make the right health information available when it matters.</h2>
-        <p>
-          Bring patient history, reports, and care context into one secure,
-          consent-led view—while keeping clinicians in control.
-        </p>
-        <span class="hero-footnote">Designed for continuity of care, not automated diagnosis.</span>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="orbit orbit-one"></div>
-        <div class="orbit orbit-two"></div>
-        <div class="pulse-symbol">+</div>
-        <span class="orbit-dot dot-one"></span>
-        <span class="orbit-dot dot-two"></span>
-        <span class="orbit-dot dot-three"></span>
-      </div>
-    </section>
+    <main class="main-content">
+      <nav class="workspace-nav" aria-label="Workspace navigation">
+        <button type="button" [class.active]="activeView() === 'clinical'" [attr.aria-current]="activeView() === 'clinical' ? 'page' : null" (click)="setView('clinical')">
+          <span aria-hidden="true">✚</span> Clinical workspace
+        </button>
+        <button type="button" [class.active]="activeView() === 'admin'" [attr.aria-current]="activeView() === 'admin' ? 'page' : null" (click)="setView('admin')">
+          <span aria-hidden="true">▦</span> Admin console
+        </button>
+      </nav>
 
-    <section class="section-heading">
-      <div>
-        <p class="eyebrow">FOUNDATION MODULES</p>
-        <h2>Built around the patient journey</h2>
-      </div>
-      <span class="section-note">Milestone 01 · Platform foundation</span>
-    </section>
+      @if (activeView() === 'clinical') {
+        <section class="welcome-row">
+          <div>
+            <p class="eyebrow">CLINICAL WORKSPACE / PATIENTS</p>
+            <h1>Patient records workspace</h1>
+            <p class="intro">
+              The first workflow milestone: search a patient directory and inspect
+              a longitudinal record preview. All profiles and measurements are fictional.
+            </p>
+          </div>
+          <div class="api-card" aria-live="polite">
+            <span class="status-dot"
+                  [class.status-online]="apiStatus() === 'online'"
+                  [class.status-offline]="apiStatus() === 'offline'"></span>
+            <div class="api-copy">
+              <strong>{{ apiStatusText() }}</strong>
+              <span>Spring Boot API</span>
+            </div>
+            @if (apiStatus() === 'offline') {
+              <button type="button" class="retry-button" (click)="checkApi()">Retry</button>
+            }
+          </div>
+        </section>
+        <app-patient-directory />
+      } @else {
+        <app-admin-dashboard />
+      }
 
-    <section class="module-grid" aria-label="Platform modules">
-      <article class="module-card">
-        <div class="module-icon identity-icon" aria-hidden="true">ID</div>
-        <p class="module-kicker">01 / IDENTITY</p>
-        <h3>One connected profile</h3>
-        <p>A consistent patient identity with access shaped by role and consent.</p>
-        <span class="module-state">Foundation planned</span>
-      </article>
-
-      <article class="module-card">
-        <div class="module-icon records-icon" aria-hidden="true">↗</div>
-        <p class="module-kicker">02 / LONGITUDINAL RECORD</p>
-        <h3>A timeline that travels</h3>
-        <p>Reports, medications, allergies, and care events organised over time.</p>
-        <span class="module-state">Foundation planned</span>
-      </article>
-
-      <article class="module-card">
-        <div class="module-icon insight-icon" aria-hidden="true">✳</div>
-        <p class="module-kicker">03 / CLINICAL CONTEXT</p>
-        <h3>Useful context, responsibly</h3>
-        <p>Clear summaries and future decision support, always reviewed by clinicians.</p>
-        <span class="module-state">Future milestone</span>
-      </article>
-    </section>
-
-    <section class="demo-panel">
-      <div class="demo-heading">
-        <div>
-          <p class="eyebrow">INTERFACE PREVIEW</p>
-          <h2>Sample patient workspace</h2>
-        </div>
-        <span class="demo-tag">Illustrative · Not a real person</span>
-      </div>
-      <div class="sample-profile">
-        <div class="avatar" aria-hidden="true">SP</div>
-        <div class="sample-name">
-          <strong>Sample Patient</strong>
-          <span>Demo record · No personal information stored</span>
-        </div>
-        <span class="record-id">DEMO-0001</span>
-      </div>
-      <div class="sample-metrics">
-        <div><span>Patient age</span><strong>—</strong><small>Not entered</small></div>
-        <div><span>Clinical reports</span><strong>0</strong><small>No reports connected</small></div>
-        <div><span>Care timeline</span><strong>—</strong><small>Awaiting records module</small></div>
-        <div><span>Risk assessment</span><strong>Not run</strong><small>No prediction generated</small></div>
-      </div>
-    </section>
-
-    <footer class="footer">
-      <span>Healthcare Intelligence · Engineering prototype</span>
-      <span>Not for diagnosis, treatment, or real patient data.</span>
-    </footer>
-  </main>
-</div>
+      <footer class="footer">
+        <span>Healthcare Intelligence · Engineering prototype</span>
+        <span>Not for diagnosis, treatment, or real patient information.</span>
+      </footer>
+    </main>
+  </div>
+}

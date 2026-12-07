@@ -1,0 +1,63 @@
+<main class="auth-layout">
+  <section class="auth-panel" aria-labelledby="auth-title">
+    <div class="auth-brand">
+      <span class="brand-mark" aria-hidden="true">+</span>
+      <span>healthcare<span class="brand-light"> intelligence</span></span>
+    </div>
+    <p class="eyebrow">SECURE CLINICAL WORKSPACE</p>
+
+    @if (mode() === 'sign-in') {
+      <h1 id="auth-title">Welcome back</h1>
+      <p class="subtitle">Sign in with your verified work email to continue.</p>
+    } @else if (mode() === 'sign-up') {
+      <h1 id="auth-title">Create your account</h1>
+      <p class="subtitle">Register with your work email. Email verification is required.</p>
+    } @else if (mode() === 'forgot') {
+      <h1 id="auth-title">Reset your password</h1>
+      <p class="subtitle">Enter your account email and we'll send a reset link if it exists.</p>
+    } @else if (mode() === 'reset') {
+      <h1 id="auth-title">Choose a new password</h1>
+      <p class="subtitle">Use at least 12 characters for your new password.</p>
+    } @else {
+      <h1 id="auth-title">Check your email</h1>
+      <p class="subtitle">Email verification is required before you can access the workspace.</p>
+    }
+
+    @if (error()) { <p class="message error" role="alert">{{ error() }}</p> }
+    @if (notice()) { <p class="message success" role="status">{{ notice() }}</p> }
+
+    @if (mode() !== 'verification') {
+      <form (ngSubmit)="submit()" #authForm="ngForm">
+        @if (mode() === 'sign-up') {
+          <label for="auth-name">Full name</label>
+          <input id="auth-name" name="name" type="text" autocomplete="name" required [ngModel]="name()" (ngModelChange)="name.set($event)" placeholder="Your full name">
+        }
+        @if (mode() !== 'reset') {
+          <label for="auth-email">Work email</label>
+          <input id="auth-email" name="email" type="email" autocomplete="email" required [ngModel]="email()" (ngModelChange)="email.set($event)" placeholder="you@clinic.com">
+        }
+        @if (mode() === 'sign-in' || mode() === 'sign-up' || mode() === 'reset') {
+          <label for="auth-password">{{ mode() === 'reset' ? 'New password' : 'Password' }}</label>
+          <input id="auth-password" name="password" type="password" [attr.autocomplete]="mode() === 'sign-in' ? 'current-password' : 'new-password'" required [minlength]="mode() === 'sign-in' ? 1 : 12" [ngModel]="password()" (ngModelChange)="password.set($event)" placeholder="At least 12 characters">
+        }
+        @if (mode() === 'reset') {
+          <label for="auth-confirm-password">Confirm new password</label>
+          <input id="auth-confirm-password" name="confirmPassword" type="password" autocomplete="new-password" required [ngModel]="confirmPassword()" (ngModelChange)="confirmPassword.set($event)" placeholder="Enter your new password again">
+        }
+        <button class="primary-button" type="submit" [disabled]="busy() || !authForm.valid">
+          {{ busy() ? 'Please wait…' : mode() === 'sign-in' ? 'Sign in' : mode() === 'sign-up' ? 'Create account' : mode() === 'forgot' ? 'Send reset link' : 'Update password' }}
+        </button>
+      </form>
+    }
+
+    <div class="auth-links">
+      @if (mode() === 'sign-in') {
+        <button type="button" class="text-button" (click)="setMode('forgot')">Forgot password?</button>
+        <p>New to the workspace? <button type="button" class="text-button" (click)="setMode('sign-up')">Create an account</button></p>
+      } @else if (mode() === 'sign-up' || mode() === 'forgot' || mode() === 'verification' || mode() === 'reset') {
+        <button type="button" class="text-button" (click)="setMode('sign-in')">Back to sign in</button>
+      }
+    </div>
+    <p class="security-note">Access is limited to approved healthcare team members. Do not enter real patient information in this engineering prototype.</p>
+  </section>
+</main>
