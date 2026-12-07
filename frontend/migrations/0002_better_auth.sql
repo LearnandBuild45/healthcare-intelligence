@@ -49,8 +49,8 @@ CREATE TABLE IF NOT EXISTS "verification" (
   identifier TEXT NOT NULL,
   value TEXT NOT NULL,
   expiresAt TIMESTAMP NOT NULL,
-  createdAt TIMESTAMP,
-  updatedAt TIMESTAMP
+  createdAt TIMESTAMP NOT NULL,
+  updatedAt TIMESTAMP NOT NULL
 );
 
 CREATE INDEX IF NOT EXISTS idx_verification_identifier ON "verification"(identifier);
