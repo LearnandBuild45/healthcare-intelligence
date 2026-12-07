@@ -1,5 +1,5 @@
 -- Better Auth core identity schema.
--- Generated to match the Better Auth core models used by worker/auth.ts.
+-- Schema for the Better Auth core models used by worker/auth.ts.
 -- Contains identity and session metadata only; never put patient clinical data here.
 
 CREATE TABLE IF NOT EXISTS "user" (
